@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends "base.html" %}
+{% block content %}
+<h1>Record Payment</h1>
+<form method="POST">
+    <label>From:</label>
+    <input type="text" name="from_person" required>
+    
+    <label>To:</label>
+    <input type="text" name="to_person" required>
+    
+    <label>Amount:</label>
+    <input type="number" step="0.01" name="amount" required>
+    
+    <button type="submit">Record</button>
+</form>
+
+<h2>Payment History</h2>
+{% if payments_list %}
+<table>
+    <tr>
+        <th>Date</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Amount</th>
+    </tr>
+    {% for p in payments_list %}
+    <tr>
+        <td>{{ p.date.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ p.from }}</td>
+        <td>{{ p.to }}</td>
+        <td>{{ p.amount }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No payments recorded yet.</p>
+{% endif %}
+{% endblock %}
+
+</body>
+</html>

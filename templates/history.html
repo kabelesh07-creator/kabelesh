@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends "base.html" %}
+{% block content %}
+<h1>Expense History</h1>
+{% if expenses_list %}
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Amount</th>
+        <th>Paid By</th>
+        <th>Participants</th>
+    </tr>
+    {% for e in expenses_list %}
+    <tr>
+        <td>{{ e.date.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ e.description }}</td>
+        <td>{{ e.amount }}</td>
+        <td>{{ e.paid_by }}</td>
+        <td>{{ ", ".join(e.participants) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No expenses recorded.</p>
+{% endif %}
+{% endblock %}
+
+</body>
+</html>
